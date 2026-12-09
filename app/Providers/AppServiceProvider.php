@@ -2,10 +2,8 @@
 
 namespace App\Providers;
 
-use App\Events\PengajuanStatusChanged;
-use App\Events\PengajuanSubmitted;
-use App\Listeners\SendNewPengajuanNotification;
-use App\Listeners\SendTelegramNotification;
+use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
@@ -18,9 +16,14 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Telegram notification event listeners
-        Event::listen(PengajuanStatusChanged::class, SendTelegramNotification::class);
-        Event::listen(PengajuanSubmitted::class, SendNewPengajuanNotification::class);
+        ResetPassword::createUrlUsing(function (User $user, string $token): string {
+            $query = http_build_query([
+                'token' => $token,
+                'email' => $user->getEmailForPasswordReset(),
+            ]);
+
+            return rtrim((string) config('services.frontend_url'), '/') . '/reset-password?' . $query;
+        });
 
         // Security: Rate Limiters
         RateLimiter::for('api', function (Request $request) {

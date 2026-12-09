@@ -81,7 +81,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"mhs.si@test.com\",\n  \"password\": \"password\"\n}",
+              "raw": "{\n  \"email\": \"mhs.si@fasilkom.unej.ac.id\",\n  \"password\": \"password\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -135,7 +135,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"verif.si@test.com\",\n  \"password\": \"password\"\n}",
+              "raw": "{\n  \"email\": \"verifikator.si@fasilkom.unej.ac.id\",\n  \"password\": \"password\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -188,7 +188,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"tendik@test.com\",\n  \"password\": \"password\"\n}",
+              "raw": "{\n  \"email\": \"tendik@fasilkom.unej.ac.id\",\n  \"password\": \"password\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -241,7 +241,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"wadek@test.com\",\n  \"password\": \"password\"\n}",
+              "raw": "{\n  \"email\": \"wadek@fasilkom.unej.ac.id\",\n  \"password\": \"password\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -347,7 +347,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"mhs.si@test.com\",\n  \"password\": \"wrongpassword\"\n}",
+              "raw": "{\n  \"email\": \"mhs.si@fasilkom.unej.ac.id\",\n  \"password\": \"wrongpassword\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -407,7 +407,7 @@
                   "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
                   "pm.test(\"Response time is acceptable (< 5000ms)\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
                   "pm.test(\"Response is valid JSON\", function () { pm.response.to.be.json; });",
-                  "pm.test(\"User data returned\", function () { var j = pm.response.json(); pm.expect(j.data.email).to.eql(\"mhs.si@test.com\"); });"
+                  "pm.test(\"User data returned\", function () { var j = pm.response.json(); pm.expect(j.data.email).to.eql(\"mhs.si@fasilkom.unej.ac.id\"); });"
                 ]
               }
             }

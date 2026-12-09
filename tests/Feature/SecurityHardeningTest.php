@@ -19,13 +19,13 @@ class SecurityHardeningTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->mhsSI = User::where('email', 'mhs.si@test.com')->first();
+        $this->mhsSI = User::where('email', 'mhs.si@fasilkom.unej.ac.id')->first();
     }
 
     public function test_api_responses_include_security_headers(): void
     {
         $response = $this->postJson('/api/auth/login', [
-            'email' => 'mhs.si@test.com',
+            'email' => 'mhs.si@fasilkom.unej.ac.id',
             'password' => 'password',
         ]);
 

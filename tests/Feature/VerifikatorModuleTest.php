@@ -26,11 +26,11 @@ class VerifikatorModuleTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->mhsSI = User::where('email', 'mhs.si@test.com')->first();
-        $this->mhsTI = User::where('email', 'mhs.ti@test.com')->first();
-        $this->verifSI = User::where('email', 'verif.si@test.com')->first();
-        $this->verifTI = User::where('email', 'verif.ti@test.com')->first();
-        $this->tendik = User::where('email', 'tendik@test.com')->first();
+        $this->mhsSI = User::where('email', 'mhs.si@fasilkom.unej.ac.id')->first();
+        $this->mhsTI = User::where('email', 'mhs.ti@fasilkom.unej.ac.id')->first();
+        $this->verifSI = User::where('email', 'verifikator.si@fasilkom.unej.ac.id')->first();
+        $this->verifTI = User::where('email', 'verifikator.ti@fasilkom.unej.ac.id')->first();
+        $this->tendik = User::where('email', 'tendik@fasilkom.unej.ac.id')->first();
     }
 
     private function buatPengajuanSI(): int

@@ -55,6 +55,9 @@ Route::get('health', function () {
 
 Route::prefix('auth')->group(function () {
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
+    Route::post('register', [AuthController::class, 'register'])->middleware('throttle:login');
+    Route::post('forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:login');
+    Route::post('reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:login');
     Route::get('mock-accounts', [AuthController::class, 'mockAccounts']);
     Route::post('mock-login', [AuthController::class, 'mockLogin'])->middleware('throttle:login');
     Route::get('gapura/redirect', [GapuraAuthController::class, 'redirect']);
@@ -62,6 +65,16 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::post('telegram/webhook', [TelegramWebhookController::class, 'handle'])->middleware('throttle:telegram-webhook');
+
+Route::prefix('ref')->middleware('throttle:api')->group(function () {
+    Route::get('prodi', [RefController::class, 'prodi']);
+    Route::get('tingkatan', [RefController::class, 'tingkatan']);
+    Route::get('tahapan', [RefController::class, 'tahapan']);
+    Route::get('bidang', [RefController::class, 'bidang']);
+    Route::get('bidang-mapping', [RefController::class, 'bidangMapping']);
+    Route::get('matriks', [RefController::class, 'matriks']);
+    Route::get('mata-kuliah', [RefController::class, 'mataKuliah']);
+});
 
 Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::prefix('auth')->group(function () {
@@ -71,16 +84,6 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('switch-role', [AuthController::class, 'switchRole']);
         Route::post('connect-telegram', [AuthController::class, 'connectTelegram']);
         Route::post('disconnect-telegram', [AuthController::class, 'disconnectTelegram']);
-    });
-
-    Route::prefix('ref')->group(function () {
-        Route::get('prodi', [RefController::class, 'prodi']);
-        Route::get('tingkatan', [RefController::class, 'tingkatan']);
-        Route::get('tahapan', [RefController::class, 'tahapan']);
-        Route::get('bidang', [RefController::class, 'bidang']);
-        Route::get('bidang-mapping', [RefController::class, 'bidangMapping']);
-        Route::get('matriks', [RefController::class, 'matriks']);
-        Route::get('mata-kuliah', [RefController::class, 'mataKuliah']);
     });
 
     Route::get('pengajuan/{id}/dokumen/{type}', [DokumenController::class, 'show']);

@@ -58,7 +58,7 @@ class ServiceClassesTest extends TestCase
 
     public function test_pengajuan_service_submit_and_duplicate_rejection(): void
     {
-        $mhs = User::where('email', 'mhs.si@test.com')->first();
+        $mhs = User::where('email', 'mhs.si@fasilkom.unej.ac.id')->first();
         $bidang = BidangLomba::where('nama', 'Komputasi')->first();
         $mk = BidangMataKuliah::where('bidang_id', $bidang->id)
             ->whereHas('mataKuliah', fn ($q) => $q->where('prodi_id', $mhs->prodi_id))
@@ -92,7 +92,7 @@ class ServiceClassesTest extends TestCase
 
     public function test_pengajuan_service_rejects_wrong_prodi_or_out_of_range_sks(): void
     {
-        $mhs = User::where('email', 'mhs.si@test.com')->first();
+        $mhs = User::where('email', 'mhs.si@fasilkom.unej.ac.id')->first();
         $bidang = BidangLomba::where('nama', 'Komputasi')->first();
         $mkTI = BidangMataKuliah::where('bidang_id', $bidang->id)
             ->whereHas('mataKuliah', fn ($q) => $q->where('prodi_id', 2))
@@ -112,10 +112,10 @@ class ServiceClassesTest extends TestCase
 
     public function test_full_workflow_verifikasi_pilih_matkul_dan_upload_sk(): void
     {
-        $mhs = User::where('email', 'mhs.si@test.com')->first();
-        $verifSI = User::where('email', 'verif.si@test.com')->first();
-        $verifTI = User::where('email', 'verif.ti@test.com')->first();
-        $tendik = User::where('email', 'tendik@test.com')->first();
+        $mhs = User::where('email', 'mhs.si@fasilkom.unej.ac.id')->first();
+        $verifSI = User::where('email', 'verifikator.si@fasilkom.unej.ac.id')->first();
+        $verifTI = User::where('email', 'verifikator.ti@fasilkom.unej.ac.id')->first();
+        $tendik = User::where('email', 'tendik@fasilkom.unej.ac.id')->first();
 
         $pengajuan = $this->pengajuanService->submit([
             'no_whatsapp' => '08123456789',

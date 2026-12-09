@@ -58,6 +58,10 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 Buka `http://127.0.0.1:8000` untuk mengakses **SIMPRESMA REST API Portal** beserta penguji endpoint interaktif untuk seluruh 5 peran.
 
+### Reset Password
+
+Permintaan reset password mengirim tautan ke email yang terdaftar. Secara default, mailer lokal menggunakan `log`, sehingga tautan reset dapat dilihat di `storage/logs/laravel.log` dan tidak dikirim ke inbox. Atur `MAIL_MAILER` beserta kredensial SMTP untuk pengiriman email sungguhan. `FRONTEND_URL` harus berisi alamat dasar frontend agar tautan email membuka halaman reset SIMPRESMA.
+
 ---
 
 ## Akun Demo & Mock Access (`/api/auth/mock-accounts` & `/api/auth/mock-login`)
@@ -67,7 +71,7 @@ Seluruh akun seeder menggunakan password `password`:
 | Role | Email | Scope / Keterangan |
 | :--- | :--- | :--- |
 | **Mahasiswa** | `mahasiswa@fasilkom.unej.ac.id` | Chelsea Brilliant Syah Putra (`242410101079`, Sistem Informasi) |
-| **Verifikator** | `verifikator@fasilkom.unej.ac.id` | Dosen Verifikator (Teknologi Informasi) |
+| **Verifikator** | `verifikator.si@fasilkom.unej.ac.id`, `verifikator.ti@fasilkom.unej.ac.id`, `verifikator.if@fasilkom.unej.ac.id` | Dosen Verifikator (SI / TI / IF) |
 | **Tendik** | `tendik@fasilkom.unej.ac.id` | Tendik FASILKOM |
 | **Wadek** | `wadek@fasilkom.unej.ac.id` | Wakil Dekan FASILKOM (Superadmin) |
 | **Kaprodi SI** | `kaprodi.si@fasilkom.unej.ac.id` | Kaprodi Sistem Informasi |

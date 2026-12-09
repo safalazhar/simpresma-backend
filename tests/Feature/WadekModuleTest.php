@@ -25,10 +25,10 @@ class WadekModuleTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->wadek = User::where('email', 'wadek@test.com')->first();
-        $this->mhsSI = User::where('email', 'mhs.si@test.com')->first();
-        $this->verifSI = User::where('email', 'verif.si@test.com')->first();
-        $this->tendik = User::where('email', 'tendik@test.com')->first();
+        $this->wadek = User::where('email', 'wadek@fasilkom.unej.ac.id')->first();
+        $this->mhsSI = User::where('email', 'mhs.si@fasilkom.unej.ac.id')->first();
+        $this->verifSI = User::where('email', 'verifikator.si@fasilkom.unej.ac.id')->first();
+        $this->tendik = User::where('email', 'tendik@fasilkom.unej.ac.id')->first();
     }
 
     public function test_wadek_has_read_only_access_to_matriks_and_cannot_mutate_it(): void

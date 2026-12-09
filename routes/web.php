@@ -6,6 +6,14 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/login', function () {
+    return response()->json([
+        'success' => false,
+        'status' => 'error',
+        'message' => 'Sesi login telah berakhir atau tidak valid. Silakan login kembali.',
+    ], 401);
+})->name('login');
+
 Route::get('/robots.txt', function () {
     $baseUrl = rtrim(url('/'), '/');
     $content = implode("\n", [

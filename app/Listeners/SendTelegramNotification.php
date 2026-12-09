@@ -46,7 +46,7 @@ class SendTelegramNotification implements ShouldQueue
             $this->notifyVerifikator($namaLomba, $namaMhs, $prodi, (int) $pengajuan->prodi_id, $pengajuan->id);
         }
 
-        if (in_array($newStatus, ['diterima', 'terkonversi'], true)) {
+        if ($newStatus === 'terkonversi') {
             $this->notifyTendik($namaLomba, $namaMhs, $prodi, $pengajuan->id);
         }
     }

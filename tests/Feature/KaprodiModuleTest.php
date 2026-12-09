@@ -25,11 +25,11 @@ class KaprodiModuleTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->kaprodiSI = User::where('email', 'kaprodi.si@test.com')->first();
-        $this->kaprodiTI = User::where('email', 'kaprodi.ti@test.com')->first();
-        $this->mhsSI = User::where('email', 'mhs.si@test.com')->first();
-        $this->mhsTI = User::where('email', 'mhs.ti@test.com')->first();
-        $this->verifSI = User::where('email', 'verif.si@test.com')->first();
+        $this->kaprodiSI = User::where('email', 'kaprodi.si@fasilkom.unej.ac.id')->first();
+        $this->kaprodiTI = User::where('email', 'kaprodi.ti@fasilkom.unej.ac.id')->first();
+        $this->mhsSI = User::where('email', 'mhs.si@fasilkom.unej.ac.id')->first();
+        $this->mhsTI = User::where('email', 'mhs.ti@fasilkom.unej.ac.id')->first();
+        $this->verifSI = User::where('email', 'verifikator.si@fasilkom.unej.ac.id')->first();
     }
 
     private function createSubmission(User $student, string $name): int

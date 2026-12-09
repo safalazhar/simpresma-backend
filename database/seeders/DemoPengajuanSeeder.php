@@ -26,8 +26,8 @@ class DemoPengajuanSeeder extends Seeder
         $tingkatans = TingkatanLomba::orderBy('urutan')->pluck('id', 'urutan');
         $tahapans = TahapanLomba::orderBy('urutan')->pluck('id', 'urutan');
 
-        $verif = $users['verif.si@test.com'] ?? $users['verifikator@fasilkom.unej.ac.id'];
-        $tendik = $users['tendik@fasilkom.unej.ac.id'] ?? $users['tendik@test.com'];
+        $verif = $users['verifikator.si@fasilkom.unej.ac.id'] ?? $users['verifikator.ti@fasilkom.unej.ac.id'];
+        $tendik = $users['tendik@fasilkom.unej.ac.id'];
 
         $seedItems = [
             [

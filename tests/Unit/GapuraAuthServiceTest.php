@@ -93,7 +93,7 @@ class GapuraAuthServiceTest extends TestCase
         $existing = User::create([
             'nim_nip'  => '198501012010121001',
             'nama'     => 'Dr. Dosen Lama',
-            'email'    => 'dosen.lama@test.com',
+            'email'    => 'dosen.lama@fasilkom.unej.ac.id',
             'password' => 'secret123',
             'role'     => ['wadek'], // Peran Wadek sudah di-assign sebelumnya
             'prodi_id' => null,
@@ -103,7 +103,7 @@ class GapuraAuthServiceTest extends TestCase
             'personal_id' => 'dosen-uuid-permanent',
             'identifier'  => '198501012010121001',
             'name'        => 'Dr. Dosen Lama M.Kom.',
-            'email'       => 'dosen.lama@test.com',
+            'email'       => 'dosen.lama@fasilkom.unej.ac.id',
             'category'    => 'dosen',
             'unit'        => 'Teknologi Informasi',
         ];

@@ -14,8 +14,8 @@ class BidangLomba extends Model
 
     public function mataKuliahs(): BelongsToMany
     {
-        return $this->belongsToMany(MataKuliah::class, 'bidang_mata_kuliah')
-            ->withPivot('is_active')
+        return $this->belongsToMany(MataKuliah::class, 'bidang_mata_kuliah', 'bidang_id', 'mata_kuliah_id')
+            ->withPivot('id', 'is_active')
             ->withTimestamps();
     }
 

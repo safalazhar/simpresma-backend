@@ -40,6 +40,8 @@ return [
         'bot_username' => env('TELEGRAM_BOT_USERNAME', 'simpresma_unej_bot'),
     ],
 
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+
     'gapura' => [
         'url'                 => env('GAPURA_URL', 'https://gapura.unej.ac.id'),
         'client_id'           => env('GAPURA_CLIENT_ID'),

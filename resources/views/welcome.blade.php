@@ -309,7 +309,7 @@
                 <button type="button" class="btn btn-primary" onclick="fetchPublic('/api/health')">Cek /api/health</button>
                 <button type="button" class="btn" onclick="fetchPublic('/api/auth/mock-accounts')">Daftar Akun Mock</button>
                 <button type="button" class="btn" onclick="testRole('mahasiswa@fasilkom.unej.ac.id', '/api/mahasiswa/dashboard')">Uji Role Mahasiswa</button>
-                <button type="button" class="btn" onclick="testRole('verifikator@fasilkom.unej.ac.id', '/api/verifikator/dashboard')">Uji Role Verifikator</button>
+                <button type="button" class="btn" onclick="testRole('verifikator.ti@fasilkom.unej.ac.id', '/api/verifikator/dashboard')">Uji Role Verifikator</button>
                 <button type="button" class="btn" onclick="testRole('tendik@fasilkom.unej.ac.id', '/api/tendik/dashboard')">Uji Role Tendik</button>
                 <button type="button" class="btn" onclick="testRole('wadek@fasilkom.unej.ac.id', '/api/wadek/dashboard')">Uji Role Wadek</button>
                 <button type="button" class="btn" onclick="testRole('kaprodi.si@fasilkom.unej.ac.id', '/api/kaprodi/dashboard')">Uji Role Kaprodi</button>
