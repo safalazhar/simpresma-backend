@@ -31,8 +31,8 @@ Backend standalone **SIMPRESMA** berbasis **Laravel 12 + PHP 8.2** untuk sistem 
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/iannnub/simbe.git
-cd simbe
+git clone https://github.com/safalazhar/simpresma-backend.git
+cd simpresma-backend
 
 # 2. Install dependensi PHP
 composer install
